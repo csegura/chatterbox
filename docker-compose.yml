@@ -1,0 +1,24 @@
+services:
+  chatterbox-tts:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CHATTERBOX_DEVICE=${CHATTERBOX_DEVICE:-auto}
+      - CHATTERBOX_MODEL=${CHATTERBOX_MODEL:-turbo}
+      - HF_TOKEN=${HF_TOKEN:?HF_TOKEN is required for model download}
+    # Uncomment for GPU support:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    # Optional: persist model cache
+    # volumes:
+    #   - chatterbox-cache:/root/.cache/huggingface
+
+# volumes:
+#   chatterbox-cache:
